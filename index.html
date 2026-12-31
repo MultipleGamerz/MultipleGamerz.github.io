@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';" />
+  <title>Multiple Gamerz (Sumer) — Gaming Content Creator, Video Editor &amp; GFX Artist</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1a2333;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --glow: rgba(56, 189, 248, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 78px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 8px 24px var(--glow);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 650px;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills Pills */
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item a,
+    .contact-item strong {
+      font-size: 0.98rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 54px 0 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">MULTIPLE GAMERZ</a>
+      <div class="nav-links">
+        <a href="#work">Work &amp; Projects</a>
+        <a href="#streaming">Streaming</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Official Razer Creator &bull; Video Editor &bull; GFX Artist &bull; Game Tester</div>
+      <h1>Hi, I'm <span>Sumer</span><br />aka Multiple Gamerz</h1>
+      <p class="hero-sub">
+        Official Razer Creator, Gaming Content Creator, CapCut Video Editor, GFX Thumbnail Designer, Caster &amp; Computer Science Undergraduate from Maharashtra, India.
+      </p>
+      <div class="cta-group">
+        <a href="https://www.youtube.com/@MultipleGamerzGG" target="_blank" rel="noopener" class="btn btn-primary">
+          YouTube
+        </a>
+        <a href="https://www.twitch.tv/multiplegamerz042" target="_blank" rel="noopener" class="btn btn-secondary">
+          Twitch
+        </a>
+        <a href="https://kick.com/multiplegamerz" target="_blank" rel="noopener" class="btn btn-secondary">
+          Kick
+        </a>
+        <a href="https://www.instagram.com/sumer_042" target="_blank" rel="noopener" class="btn btn-secondary">
+          Instagram
+        </a>
+        <a href="./Sumer_Multiple_Gamerz_Resume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+          View Resume (PDF)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="work">
+    <div class="container">
+      <h2 class="section-title">Featured Work &amp; Projects</h2>
+      <p class="section-desc">
+        A showcase of my gaming content creation, video editing, GFX design, and Python development work.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">YouTube &amp; Video Editing</span>
+          <h3>Informative Gaming Content</h3>
+          <p>
+            Creating and editing informative gaming videos, guides, tips, and breakdowns — focusing on clear storytelling, tight pacing, transitions, and sound sync.
+          </p>
+          <a href="https://www.youtube.com/@MultipleGamerzGG" target="_blank" rel="noopener" class="card-link">
+            Visit YouTube Channel &rarr;
+          </a>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">GFX &amp; Branding</span>
+          <h3>Custom Gaming Thumbnails &amp; GFX</h3>
+          <p>
+            Designed high-contrast, clickable gaming thumbnails and channel visual assets tailored to boost viewer click-through rate (CTR) and stand out in feeds.
+          </p>
+          <a href="https://www.instagram.com/sumer_042" target="_blank" rel="noopener" class="card-link">
+            Connect on Instagram &rarr;
+          </a>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Python Project</span>
+          <h3>Discord Music Bot</h3>
+          <p>
+            Built a custom Discord music bot using Python with modular cogs, command prefixes, audio playback, and queue management for gaming community servers.
+          </p>
+          <a href="https://github.com/MultipleGamerz" target="_blank" rel="noopener" class="card-link">
+            View on GitHub &rarr;
+          </a>
+        </div>
+
+        <div class="card" style="border-color: rgba(68, 214, 44, 0.45);">
+          <span class="card-tag" style="color: #44d62c; background: rgba(68, 214, 44, 0.12);">Official Partnership</span>
+          <h3>Official Razer Creator</h3>
+          <p>
+            Recognized as an <strong>Official Razer Creator</strong>, creating high-energy gaming content, community engagement, and brand-aligned gaming experiences.
+          </p>
+          <a href="#contact" class="card-link" style="color: #44d62c;">
+            Connect &amp; Collaborate &rarr;
+          </a>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Gaming &amp; Esports</span>
+          <h3>Game Testing &amp; Casting</h3>
+          <p>
+            Experienced in analyzing gameplay mechanics, spotting UI/gameplay bugs, and delivering energetic live/recorded gaming commentary and casting.
+          </p>
+          <a href="#contact" class="card-link">
+            Collaborate or Hire Me &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="streaming">
+    <div class="container">
+      <h2 class="section-title">Streaming Platforms</h2>
+      <p class="section-desc">
+        Watch my live streams, gameplay highlights, and gaming content across platforms.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag">Informative Content</span>
+          <h3>YouTube</h3>
+          <p>Informative gaming videos, guides, updates, and edited content.</p>
+          <a href="https://www.youtube.com/@MultipleGamerzGG" target="_blank" rel="noopener" class="card-link">
+            Open YouTube &rarr;
+          </a>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Live Streaming</span>
+          <h3>Twitch</h3>
+          <p>Interactive live gaming streams and community sessions.</p>
+          <a href="https://www.twitch.tv/multiplegamerz042" target="_blank" rel="noopener" class="card-link">
+            Open Twitch &rarr;
+          </a>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Live Streaming</span>
+          <h3>Kick</h3>
+          <p>Live gameplay broadcasts, testing, and creator streams.</p>
+          <a href="https://kick.com/multiplegamerz" target="_blank" rel="noopener" class="card-link">
+            Open Kick &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <p class="section-desc">
+        Creative production tools paired with technical and communication skills.
+      </p>
+      <div class="pill-wrap">
+        <span class="pill">CapCut Video Editing</span>
+        <span class="pill">GFX &amp; Thumbnail Design</span>
+        <span class="pill">Gaming Content Creation</span>
+        <span class="pill">Game Testing</span>
+        <span class="pill">Gaming Casting / Commentary</span>
+        <span class="pill">Python</span>
+        <span class="pill">Discord Bot Development</span>
+        <span class="pill">Microsoft Excel</span>
+        <span class="pill">AI Prompting</span>
+        <span class="pill">Communication</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="card">
+        <span class="card-tag">Sumer &bull; 21 Years Old &bull; Maharashtra, India</span>
+        <h3>Gamer, Streamer, Creator &amp; CS Undergraduate</h3>
+        <p>
+          I'm <strong>Sumer</strong>, a 21-year-old passionate gamer, live streamer, and digital creator known online as <strong>Multiple Gamerz</strong>. I combine my love for gaming with creative production and Computer Science fundamentals.
+        </p>
+        <ul style="padding-left: 20px; color: var(--muted); font-size: 0.95rem; margin-bottom: 14px;">
+          <li style="margin-bottom: 6px;"><strong style="color: var(--text);">Official Razer Creator:</strong> Proud to represent gaming culture as an Official Razer Creator.</li>
+          <li style="margin-bottom: 6px;"><strong style="color: var(--text);">Informative Gaming Creator:</strong> Uploading informative gaming guides, breakdowns, and updates on YouTube.</li>
+          <li style="margin-bottom: 6px;"><strong style="color: var(--text);">Live Streamer:</strong> Engaging with gaming communities live on Twitch and Kick.</li>
+          <li style="margin-bottom: 6px;"><strong style="color: var(--text);">Video Editor, GFX Artist &amp; Caster:</strong> Crafting polished edits, clickable thumbnails, and energetic gaming commentary.</li>
+          <li><strong style="color: var(--text);">Education &amp; Tech:</strong> Currently pursuing B.Sc. in Computer Science (3rd Year) and building Python automation tools like Discord bots.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-desc">
+        Open to Video Editing, GFX Artist, Game Tester, Casting, and Gaming Content Creation opportunities.
+      </p>
+      <div class="contact-box">
+        <div class="contact-item">
+          <span>Email</span>
+          <a href="mailto:multiplegamerzz624@gmail.com">multiplegamerzz624@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>Phone</span>
+          <a href="tel:+918432098611">+91 8432098611</a>
+        </div>
+        <div class="contact-item">
+          <span>Location</span>
+          <strong>Maharashtra, India</strong>
+        </div>
+        <div class="contact-item">
+          <span>YouTube</span>
+          <a href="https://www.youtube.com/@MultipleGamerzGG" target="_blank" rel="noopener">@MultipleGamerzGG</a>
+        </div>
+        <div class="contact-item">
+          <span>Twitch</span>
+          <a href="https://www.twitch.tv/multiplegamerz042" target="_blank" rel="noopener">multiplegamerz042</a>
+        </div>
+        <div class="contact-item">
+          <span>Kick</span>
+          <a href="https://kick.com/multiplegamerz" target="_blank" rel="noopener">multiplegamerz</a>
+        </div>
+        <div class="contact-item">
+          <span>Instagram</span>
+          <a href="https://www.instagram.com/sumer_042" target="_blank" rel="noopener">@sumer_042</a>
+        </div>
+        <div class="contact-item">
+          <span>GitHub</span>
+          <a href="https://github.com/MultipleGamerz" target="_blank" rel="noopener">MultipleGamerz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Sumer (Multiple Gamerz). Built for Gaming, Content &amp; Creative Opportunities.
+    </div>
+  </footer>
+</body>
+</html>
