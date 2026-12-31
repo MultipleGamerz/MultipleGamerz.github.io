@@ -239,6 +239,57 @@
       text-decoration: underline;
     }
 
+    /* Video & Thumbnail Showcase */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b1120;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .video-card:hover .thumb-wrap img {
+      transform: scale(1.03);
+    }
+
+    .video-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .video-body h3 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
     /* Skills Pills */
     .pill-wrap {
       display: flex;
@@ -311,6 +362,7 @@
     <div class="container nav-inner">
       <a href="#" class="logo">MULTIPLE GAMERZ</a>
       <div class="nav-links">
+        <a href="#showcase">Videos &amp; Thumbnails</a>
         <a href="#work">Work &amp; Projects</a>
         <a href="#streaming">Streaming</a>
         <a href="#skills">Skills</a>
@@ -346,6 +398,57 @@
       </div>
     </div>
   </header>
+
+  <section id="showcase">
+    <div class="container">
+      <h2 class="section-title">Best Videos &amp; Thumbnails</h2>
+      <p class="section-desc">
+        Featured informative gaming videos and custom-designed thumbnails. Click any card to watch on YouTube.
+      </p>
+
+      <div class="grid-2">
+        <a href="https://youtu.be/t6tS6fXG5Cs" target="_blank" rel="noopener" class="video-card">
+          <div class="thumb-wrap">
+            <img src="./assets/thumbs/t6tS6fXG5Cs.jpg" alt="Indian Parents Don't Understand Gaming, Here's Why" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <h3>Indian Parents Don't Understand Gaming, Here's Why</h3>
+            <span class="card-link">Watch on YouTube &rarr;</span>
+          </div>
+        </a>
+
+        <a href="https://youtu.be/Szs4cyrxkDA" target="_blank" rel="noopener" class="video-card">
+          <div class="thumb-wrap">
+            <img src="./assets/thumbs/Szs4cyrxkDA.jpg" alt="Why 90s Games Still Beat Today's Releases?" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <h3>Why 90s Games Still Beat Today's Releases?</h3>
+            <span class="card-link">Watch on YouTube &rarr;</span>
+          </div>
+        </a>
+
+        <a href="https://youtu.be/rlXXLifRbJs" target="_blank" rel="noopener" class="video-card">
+          <div class="thumb-wrap">
+            <img src="./assets/thumbs/rlXXLifRbJs.jpg" alt="How MC Fleet Lost Everything!" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <h3>How MC Fleet Lost Everything!</h3>
+            <span class="card-link">Watch on YouTube &rarr;</span>
+          </div>
+        </a>
+
+        <a href="https://youtu.be/PVvpvyackWc" target="_blank" rel="noopener" class="video-card">
+          <div class="thumb-wrap">
+            <img src="./assets/thumbs/PVvpvyackWc.jpg" alt="Cloud Gaming's Biggest Problem Nobody Sees Coming" loading="lazy" />
+          </div>
+          <div class="video-body">
+            <h3>Cloud Gaming's Biggest Problem Nobody Sees Coming</h3>
+            <span class="card-link">Watch on YouTube &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section id="work">
     <div class="container">
